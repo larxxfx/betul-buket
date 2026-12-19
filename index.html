@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Betül Hocam'a</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Betül Hocam'a">
+<meta property="og:description" content="Kodla yazılmış üç buket ve birkaç mektup. İyi ki yollarımız kesişmiş.">
+<meta property="og:image" content="https://larxxfx.github.io/betul-buket/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://larxxfx.github.io/betul-buket/thumb.png">
+<meta name="claude:search" content="Harflerle çizilmiş bir çiçek buketi: beyaz güller, beyaz zambaklar ve karma bir buket parçacıklar halinde toplanıp açılır, yana kaydırınca biri diğerine geçer, bir kelebek konar, altta buketi çizen kod akar. Ardından bir öğretmene yazılmış beş kısa teşekkür mektubu okunur. Kodla yapılmış dijital buket, ASCII çiçek, teşekkür kartı.">
+<meta name="description" content="Betül Hocam için kodla yazılmış bir buket ve mektuplar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050203">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050203'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23f37fa6' font-family='monospace'%3E%40%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050203;--ink:#f7e9ee;--mut:#b9939f;--faint:#7c5a66;--rose:#f37fa6;--blush:#ffd1de;--line:#3a1a25;--code:#c8b6bd}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;font-weight:300;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible{outline:1px solid var(--rose);outline-offset:3px}
+.app{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,71fr) minmax(0,29fr);height:100dvh}
+@media (min-aspect-ratio:11/10){.app{grid-template-rows:none;grid-template-columns:minmax(0,64fr) minmax(0,36fr)}}
+#stage{position:relative;min-height:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 12px/1 Jost,sans-serif;color:var(--mut);letter-spacing:.04em;opacity:0;transition:opacity 1.2s ease 1.5s;pointer-events:none}
+body.done .hint{opacity:.85}
+.nav{display:flex;align-items:center;gap:2px;margin:0 0 8px -12px}
+.nav .ar{width:44px;height:44px;font:300 26px/1 "Cormorant Garamond",Georgia,serif;color:var(--mut);border-radius:50%}
+.nav .ar:hover{color:var(--ink)}
+.nav .mid{display:flex;align-items:center;gap:8px}
+.nav .dots{display:flex;gap:2px}
+.nav .dot{width:24px;height:24px;display:grid;place-items:center}
+.nav .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint);transition:background .4s,transform .4s}
+.nav .dot.on::after{background:var(--blush);transform:scale(1.25)}
+#bname{font:italic 400 17px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);letter-spacing:.01em}
+body.turned .hint{opacity:0;transition-delay:0s}
+/* Kod paneli */
+.side{position:relative;min-height:0;padding:10px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 16px);overflow:hidden}
+@media (min-aspect-ratio:11/10){.side{padding-top:calc(env(safe-area-inset-top) + 24px);display:flex;flex-direction:column;justify-content:center}}
+.code{transition:opacity 1.2s ease}
+.code .hd{display:flex;justify-content:space-between;align-items:center;font:400 12px/1 Menlo,Consolas,"Courier New",monospace;color:var(--mut);letter-spacing:.02em;margin:4px 0 10px}
+.code .hd button{font:inherit;color:var(--faint);padding:10px 4px;margin:-10px -4px}
+#lines{font:400 clamp(9.5px,2.6vw,12.5px)/1.45 Menlo,Consolas,"Courier New",monospace;color:var(--code);white-space:pre;overflow:hidden}
+#lines div{overflow:hidden;text-overflow:clip}
+#lines b{display:inline-block;width:2.6em;color:#5d4650;font-weight:400;text-align:right;margin-right:1.1em}
+#lines i{font-style:normal}#lines .k{color:#ff9ab8}#lines .n{color:#e8c9a0}#lines .s{color:#b9d7a4}#lines .c{color:#7c6670}
+#lines u{display:inline-block;width:.6em;height:1.05em;vertical-align:-.15em;background:var(--blush);animation:blink 1s steps(1) infinite;text-decoration:none}
+@keyframes blink{50%{opacity:0}}
+/* Son ekran */
+.end{position:absolute;inset:0;padding:inherit;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.4s ease .3s;overflow-y:auto}
+body.done .code{opacity:0;pointer-events:none}
+body.done .end{opacity:1;pointer-events:auto}
+.end h1{margin:0 0 12px;font:italic 400 clamp(25px,6.6vw,40px)/1.12 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-wrap:balance}
+.end .sub{margin:0 0 12px;color:var(--mut);font-size:14px}
+#list{display:grid;gap:2px}
+.lt{display:grid;grid-template-columns:2.2em 1fr auto;align-items:center;gap:10px;min-height:44px;padding:6px 2px;border-bottom:1px solid var(--line);text-align:left}
+.lt .no{font:400 12px Menlo,Consolas,monospace;color:var(--faint)}
+.lt .tt{font:italic 400 21px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.lt .ar{color:var(--rose);font-size:20px}
+.lt.read .no::after{content:" ♥";color:var(--rose)}
+@media (hover:hover){.lt:hover .tt{color:var(--blush)}}
+.foot{display:flex;gap:18px;margin-top:10px}
+.foot button{color:var(--mut);font-size:13px;min-height:44px;padding:0}
+.foot button:hover{color:var(--ink)}
+@media (max-height:600px) and (max-aspect-ratio:11/10){.end h1{font-size:22px;margin-bottom:6px}.cta{min-height:44px;font-size:18px!important}}
+/* Mektup */
+#win{position:fixed;inset:0;z-index:10;display:grid;place-items:center;grid-template-rows:minmax(0,1fr);padding:calc(env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + 14px);background:rgba(5,2,3,.82);opacity:0;pointer-events:none;transition:opacity .6s ease}
+#win.on{opacity:1;pointer-events:auto}
+.box{position:relative;width:min(560px,100%);max-height:100%;min-height:0;display:flex;flex-direction:column;border:1px solid #5a2536;border-radius:4px;background:linear-gradient(180deg,#140609,#0b0305);box-shadow:0 0 0 6px rgba(243,127,166,.04),0 30px 80px rgba(0,0,0,.6);transform:translateY(14px) scale(.985);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+#win.on .box{transform:none}
+.box::before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,209,222,.12);border-radius:2px;pointer-events:none}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 0;font:400 11px/1 Menlo,Consolas,monospace;color:var(--faint);letter-spacing:.06em}
+.bar button{color:var(--mut);font:400 13px Jost,sans-serif;letter-spacing:0;min-height:44px;padding:0 4px}
+#paper{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px clamp(22px,6vw,44px) 10px;font-family:"Cormorant Garamond",Georgia,serif}
+#paper p{margin:0 0 .95em;font-size:clamp(18px,4.6vw,21px);line-height:1.6;font-weight:500;color:#f3e3e9;opacity:0;transform:translateY(6px);transition:opacity 1.1s ease,transform 1.1s ease;text-wrap:pretty}
+#paper p.in{opacity:1;transform:none}
+#paper .hi{font-style:italic;font-size:clamp(22px,5.6vw,27px);color:var(--blush);margin-bottom:.7em}
+#paper .bye{font-style:italic;text-align:right;margin:1.3em 0 .1em}
+#paper .sig{text-align:right;font-style:italic;color:var(--rose)}
+.nav{display:flex;justify-content:space-between;padding:4px 14px 12px}
+.nav button{min-height:44px;padding:0 10px;color:var(--mut);font-size:14px}
+.nav button:disabled{opacity:.3;cursor:default}
+@media (max-height:520px){#paper p{font-size:17px;line-height:1.45}#paper .hi{font-size:20px}}
+
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px!important;border:1px solid #6a2a3d!important;border-radius:999px;color:var(--ink)!important;font:italic 400 20px/1 "Cormorant Garamond",Georgia,serif!important;background:rgba(243,127,166,.06)!important}
+.cta span{color:var(--rose);font-style:normal}
+.foot{align-items:center;flex-wrap:wrap;gap:6px 20px}
+#listv{overflow-y:auto;padding:4px clamp(20px,6vw,40px) 18px}
+#listv .lh{margin:6px 0 8px;font:italic 400 clamp(22px,5.6vw,28px)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--blush)}
+#letv{display:flex;flex-direction:column;min-height:0}
+#letv[hidden],#back[hidden]{display:none}
+#back{visibility:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div id="stage"><canvas id="cv" aria-label="Harflerle çizilmiş çiçek buketleri; sürükleyerek çevrilebilir, yana kaydırınca sıradaki buket gelir" role="img"></canvas><p class="hint">Sürükleyip çevirin · hızlıca kaydırınca sıradaki buket</p></div>
+  <section class="side">
+    <div class="code" aria-hidden="true">
+      <div class="hd"><span>betul-hocam / buket.js</span><button id="skip" type="button">geç ›</button></div>
+      <div id="lines"></div>
+    </div>
+    <div class="end">
+      <div class="nav" id="nav" role="group" aria-label="Buketler"><button class="ar" id="pv" aria-label="Önceki buket">‹</button><div class="mid"><span id="bname" aria-live="polite"></span><div class="dots"><button class="dot" aria-label="Beyaz gül buketi"></button><button class="dot" aria-label="Beyaz zambak buketi"></button><button class="dot" aria-label="Karma buket"></button></div></div><button class="ar" id="nx" aria-label="Sonraki buket">›</button></div>
+      <h1>İyi ki yollarımız kesişmiş, Betül Hocam.</h1>
+      <div class="foot"><button id="open" class="cta" type="button">Size yazdığım mektuplar <span>›</span></button><button id="again" type="button">Yeniden izle</button></div>
+    </div>
+  </section>
+</main>
+<div id="win" role="dialog" aria-modal="true" aria-label="Mektuplar">
+  <div class="box">
+    <div class="bar"><button id="back" type="button">‹ Mektuplar</button><span id="wn">Mektuplar</span><button id="wx" type="button">Kapat</button></div>
+    <div id="listv"><p class="lh">Betül Hocam'a</p><div id="list"></div></div>
+    <div id="letv" hidden><div id="paper"></div><div class="nav"><button id="prev" type="button">‹ Önceki</button><button id="next" type="button">Sonraki ›</button></div></div>
+  </div>
+</div>
+<script>
+/* ---------- BUKET MOTORU ----------
+   Buket binlerce noktadan oluşur. Her nokta: uçtuğu yer (S), tomurcuk hali (B), açık hali (O),
+   rengi ve gecikmeleri. Her karede noktalar karakter ızgarasına yansıtılır ve harflerle çizilir. */
+const Buket = (() => {
+  const rng = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const cl = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const ez = (v) => { v = cl(v); return v * v * (3 - 2 * v); };
+  const mix = (a, b, q) => a + (b - a) * q;
+  const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const mixc = (a, b, q) => [mix(a[0], b[0], q), mix(a[1], b[1], q), mix(a[2], b[2], q)];
+  const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const frame = (n) => { const up = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]; const u = norm(cross(up, n)); const w = cross(n, u); return [u, w]; };
+  const LIGHT = norm([-0.55, 0.6, 0.65]);
+
+  // Üç buket: beyaz gül, beyaz zambak, karma (pembe)
+  const THEMES = {
+    rose: {
+      paper: ['#e6dccb', '#f7f1e6'], ribbon: ['#fbf6ec', '#dccdb4'],
+      roses: [['#7b7262', '#ece4d2', '#fffdf7'], ['#857864', '#f1e6cc', '#fff9ea'], ['#857070', '#f0e1dc', '#fff8f5'], ['#77736a', '#e9e7df', '#ffffff']],
+      ring0: 'R', ring1: () => 'R', ring2: () => 'R', roseSize: 0.35,
+    },
+    lily: {
+      paper: ['#cfd8c6', '#eef1e8'], ribbon: ['#ffffff', '#d8dccf'],
+      lily: { white: '#ffffff', mid: '#f6f5ec', deep: '#dfe6c4', throat: '#c6d68e', spots: 0 },
+      ring0: 'L', ring1: () => 'L', ring2: () => 'L', roseSize: 0.3,
+    },
+    mix: {
+      paper: ['#e9a7b8', '#f6cdd8'], ribbon: ['#fbe7ec', '#e2b3c0'],
+      roses: [['#5e1a28', '#c25a6e', '#f6bccb'], ['#6b2a2e', '#d0857f', '#f7d3cb'], ['#5a4630', '#d8bf98', '#fbf0dc'], ['#6a1730', '#de6f8c', '#ffd0dc']],
+      lily: { white: '#fff1f4', mid: '#f37fa6', deep: '#c8235f', throat: '#d9e3a0', spots: 0.075 },
+      ring0: 'L', ring1: (k) => (k % 2 ? 'R' : 'L'), ring2: (k) => (k % 2 ? 'L' : 'R'), roseSize: 0.34,
+    },
+  };
+
+  function build(seed = 7, kind = 'mix') {
+    const r = rng(seed);
+    const TH = THEMES[kind];
+    const P = { S: [], B: [], O: [], C: [], G: [], A: [], D: [], K: [] };
+    const heads = []; // her çiçeğin açılma zamanı
+    // tek nokta ekle
+    function add(b, o, col, g, a, d, k = 0) {
+      // Uçarak gelen parçacıklar: soldan, dalgalı bir akışla
+      const sy = o[1] * 0.6 + (r() - 0.5) * 1.6;
+      P.S.push(-3.6 - r() * 2.2, sy, (r() - 0.5) * 1.5);
+      P.B.push(b[0], b[1], b[2]);
+      P.O.push(o[0], o[1], o[2]);
+      P.C.push(Math.round(cl(col[0] / 255) * 255), Math.round(cl(col[1] / 255) * 255), Math.round(cl(col[2] / 255) * 255));
+      P.G.push(g); P.A.push(a); P.D.push(d); P.K.push(k);
+    }
+    const shade = (c, l) => [c[0] * l, c[1] * l, c[2] * l];
+    const lightOf = (n) => 0.5 + 0.5 * Math.max(-0.3, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+
+    /* --- Ambalaj kâğıdı: kıvrımlı koni, önü alçak --- */
+    const paperA = hex(TH.paper[0]), paperB = hex(TH.paper[1]);
+    const apexY = -1.42;
+    const topY = (th) => 0.28 + 0.36 * (1 - Math.max(0, Math.sin(th))) ** 1.3 + 0.05 * Math.sin(th * 5);
+    for (let n = 0; n < 17000; n++) {
+      const th = r() * Math.PI * 2, t = Math.sqrt(r());
+      const tri = Math.abs(((th * 7) / (Math.PI * 2)) % 1 - 0.5) * 2 - 0.5;
+      const rad = (0.07 + 0.84 * t ** 1.25) * (1 + 0.07 * tri * t) * (1 + 0.14 * t ** 5);
+      const y = apexY + t * (topY(th) - apexY);
+      const p = [Math.cos(th) * rad, y, Math.sin(th) * rad * 0.82];
+      const nrm = norm([Math.cos(th), 0.35, Math.sin(th)]);
+      let col = mixc(paperA, paperB, t * 0.7 + 0.15 * tri + 0.15);
+      col = shade(col, (0.72 + 0.28 * Math.max(0, nrm[0] * LIGHT[0] + nrm[1] * LIGHT[1] + 0.3)) * (0.85 + 0.3 * (tri + 0.5)));
+      const a = 0.5 + t * 1.6 + r() * 0.5;
+      add(p, p, col, -1, a, th, 1); // D: kâğıdın yönü (içini görürken koyulaştırmak için)
+    }
+    /* --- Kurdele ve fiyonk --- */
+    const rib = hex(TH.ribbon[0]), ribD = hex(TH.ribbon[1]);
+    const rt = 0.27, rr = (0.07 + 0.84 * rt ** 1.25) * 1.02, ry = apexY + rt * (0.5 - apexY);
+    for (let n = 0; n < 2400; n++) {
+      const th = r() * Math.PI * 2, h = (r() - 0.5) * 0.08;
+      const p = [Math.cos(th) * rr, ry + h, Math.sin(th) * rr * 0.82];
+      add(p, p, shade(mixc(rib, ribD, 0.3 + 0.3 * Math.cos(th * 3)), lightOf([Math.cos(th), 0, Math.sin(th)])), -1, 2.6 + r() * 0.6, 0, 3);
+    }
+    for (const s of [-1, 1]) {
+      for (let n = 0; n < 1300; n++) { // ilmekler
+        const a = r() * Math.PI * 2, q = Math.sqrt(r());
+        const lx = s * (0.16 + 0.15 * Math.cos(a) * q), ly = 0.09 * Math.sin(a) * q;
+        const p = [lx + s * 0.02, ry + ly + 0.02 + Math.abs(lx) * 0.25, rr * 0.82 + 0.04 + 0.05 * Math.cos(a)];
+        const edge = q > 0.85 ? 1.15 : 0.9 + 0.15 * Math.cos(a);
+        add(p, p, shade(mixc(rib, ribD, 0.5 - 0.5 * q), edge), -1, 2.9 + r() * 0.5, 0, 3);
+      }
+      for (let n = 0; n < 700; n++) { // uçlar
+        const t = r(), w = (r() - 0.5) * 0.07;
+        const p = [s * (0.04 + t * 0.16) + w, ry - 0.03 - t * 0.38, rr * 0.82 + 0.06];
+        add(p, p, shade(rib, 0.8 + 0.25 * Math.sin(t * 9)), -1, 3.0 + r() * 0.5, 0, 3);
+      }
+    }
+    // düğüm
+    for (let n = 0; n < 220; n++) { const a = r() * 6.283, q = Math.sqrt(r()) * 0.05; const p = [Math.cos(a) * q, ry + 0.02 + Math.sin(a) * q, rr * 0.82 + 0.09]; add(p, p, shade(ribD, 1.05), -1, 3.2, 0, 3); }
+
+    /* --- Çiçek başları: her yönden görünsün diye kubbenin çevresine dizilir --- */
+    const C0 = [0, 0.42, 0];
+    const rosePal = (TH.roses || THEMES.rose.roses).map((p) => p.map(hex));
+    // [yükseklik açısı, azimut, tür] — ön taraf azimut 90°
+    const D2R = Math.PI / 180;
+    const layout = [[88, 90, TH.ring0]];
+    const n1 = kind === 'lily' ? 5 : 6, n2 = kind === 'rose' ? 9 : 8;
+    for (let k = 0; k < n1; k++) layout.push([46, 90 + (k * 360) / n1, TH.ring1(k)]);
+    for (let k = 0; k < n2; k++) layout.push([kind === 'rose' ? 12 : 10, 112 + (k * 360) / n2, TH.ring2(k)]);
+    let g = 0;
+    layout.forEach(([el, az, type], k) => {
+      const e = el * D2R, a = az * D2R;
+      const d = norm([Math.cos(e) * Math.cos(a), Math.sin(e), Math.cos(e) * Math.sin(a)]);
+      if (type === 'G') return; // yalnızca yeşillik ve cipso kalsın
+      const isLily = type === 'L';
+      const R = isLily ? 1.02 : 0.95;
+      const pos = [C0[0] + d[0] * R * 1.05, C0[1] + d[1] * R * 0.9, C0[2] + d[2] * R];
+      const bloom = 4.4 + (88 - el) / 80 * 2.0 + r() * 1.4;
+      const assemble = 3.0 + (pos[1] + 0.5) * 1.0 + r() * 0.5;
+      heads.push({ pos, bloom, lily: isLily, front: Math.sin(a) > 0.5, el });
+      if (isLily) lily(pos, norm([d[0] * 1.15, d[1] + 0.25, d[2] * 1.15]), 0.74 + r() * 0.06, g, assemble, r() * 6.28);
+      else rose(pos, d, TH.roseSize + r() * 0.04, rosePal[[0, 3, 1, 0, 2, 3, 1][k % 7]], g, assemble);
+      g++;
+    });
+
+    function rose(pos, n, size, pal, g, a0) {
+      const [u, w] = frame(n);
+      const petals = 22;
+      for (let k = 0; k < petals; k++) {
+        const f = k / (petals - 1);
+        const Rk = size * (0.16 + 0.84 * f ** 0.85), hk = size * (0.62 - 0.22 * f);
+        const al = k * 2.39996, De = 0.5 + 0.95 * f;
+        const cnt = Math.round(110 + 260 * f);
+        const tone = k % 2 ? 0.86 : 1.0;
+        for (let m = 0; m < cnt; m++) {
+          const e = r() * 2 - 1, th = al + e * De;
+          const smax = 1 - 0.3 * e * e;
+          // noktaların üçte biri yaprağın kenarında: kıvrımlar çizgi gibi belirginleşsin
+          const rim = m % 3 === 0;
+          const s = rim ? smax * (0.97 + 0.03 * r()) : smax * Math.pow(r(), 0.7) * 0.95;
+          const ro = Rk * (0.34 + 0.66 * s) + 0.28 * f * size * s * s;
+          const yo = hk * s - 0.16 * f * size * s ** 3;
+          const rb = Rk * 0.36 * (0.55 + 0.45 * s);
+          const yb = hk * s * 1.05 + (1 - f) * size * 0.08;
+          const ct = Math.cos(th), st = Math.sin(th);
+          const dir = [u[0] * ct + w[0] * st, u[1] * ct + w[1] * st, u[2] * ct + w[2] * st];
+          const O = [pos[0] + n[0] * yo + dir[0] * ro, pos[1] + n[1] * yo + dir[1] * ro, pos[2] + n[2] * yo + dir[2] * ro];
+          const Bp = [pos[0] + n[0] * yb * 0.9 + dir[0] * rb, pos[1] + n[1] * yb * 0.9 + dir[1] * rb, pos[2] + n[2] * yb * 0.9 + dir[2] * rb];
+          let col;
+          if (rim) col = shade(mixc(pal[1], pal[2], 0.35 + 0.65 * f), 1.08 + 0.12 * f);
+          else col = shade(mixc(pal[0], pal[1], 0.25 + 0.75 * s * f), (0.5 + 0.35 * f) * tone);
+          add(Bp, O, col, g, a0 + r() * 0.8, (1 - f) * 0.55 + r() * 0.08, rim ? 4 : 0);
+        }
+      }
+      // çanak yapraklar
+      const green = hex('#3d6b3f');
+      for (let k = 0; k < 5; k++) {
+        const th = k * 1.2566 + 0.3, ct = Math.cos(th), st = Math.sin(th);
+        const dir = [u[0] * ct + w[0] * st, u[1] * ct + w[1] * st, u[2] * ct + w[2] * st];
+        for (let m = 0; m < 40; m++) {
+          const s = r(), ww = (r() - 0.5) * 0.05 * (1 - s);
+          const ro = size * (0.2 + 0.9 * s), yo = -size * 0.1 * s - size * 0.05;
+          const O = [pos[0] + n[0] * yo + dir[0] * ro + u[0] * ww, pos[1] + n[1] * yo + dir[1] * ro + u[1] * ww, pos[2] + n[2] * yo + dir[2] * ro + u[2] * ww];
+          add(O, O, shade(green, 0.7 + 0.3 * s), g, a0, 0, 0);
+        }
+      }
+    }
+
+    function lily(pos, n, size, g, a0, rot) {
+      const [u, w] = frame(n);
+      const LC = TH.lily || THEMES.mix.lily;
+      const white = hex(LC.white), pinkL = hex(LC.mid), pinkD = hex(LC.deep), throat = hex(LC.throat), spot = hex('#7a0f35');
+      for (let k = 0; k < 6; k++) {
+        const outer = k % 2 === 0;
+        const al = rot + k * 1.0472;
+        const ca = Math.cos(al), sa = Math.sin(al);
+        const rad = [u[0] * ca + w[0] * sa, u[1] * ca + w[1] * sa, u[2] * ca + w[2] * sa];
+        const tan = [-u[0] * sa + w[0] * ca, -u[1] * sa + w[1] * ca, -u[2] * sa + w[2] * ca];
+        const L = size * (outer ? 1.0 : 0.94), W = size * (outer ? 0.22 : 0.28);
+        // merkez çizgisi tablosu: açık ve kapalı
+        const steps = 24, cO = [], cB = [];
+        let xo = 0, yo = 0, xb = 0, yb = 0;
+        for (let i = 0; i <= steps; i++) {
+          const s = i / steps;
+          cO.push([xo, yo, 0.55 + 1.05 * s + 0.8 * s ** 3]);
+          cB.push([xb, yb, 0.12 - 0.2 * s]);
+          const tO = 0.55 + 1.05 * s + 0.8 * s ** 3, tB = 0.12 - 0.2 * s;
+          xo += Math.sin(tO) * L / steps; yo += Math.cos(tO) * L / steps;
+          xb += Math.sin(tB) * L * 0.85 / steps; yb += Math.cos(tB) * L * 0.85 / steps;
+        }
+        const cnt = 700;
+        for (let m = 0; m < cnt; m++) {
+          const s = Math.pow(r(), 0.85), wv = r() * 2 - 1;
+          const i = Math.min(steps, Math.round(s * steps));
+          const hw = W * Math.pow(Math.sin(Math.PI * Math.min(1, s * 1.04 + 0.02)), 0.7) * (1 - 0.3 * s);
+          const lat = wv * hw;
+          const [xO, yO, tO] = cO[i], [xB, yB, tB] = cB[i];
+          const cup = 0.3 * hw * wv * wv;
+          const ninO = [-Math.cos(tO), Math.sin(tO)], ninB = [-Math.cos(tB), Math.sin(tB)];
+          const latB = lat * 0.45;
+          const O = [0, 1, 2].map((q) => pos[q] + rad[q] * (xO + ninO[0] * cup) + n[q] * (yO + ninO[1] * cup) + tan[q] * lat);
+          const Bp = [0, 1, 2].map((q) => pos[q] + rad[q] * (xB + 0.03 * size + ninB[0] * cup * 0.4) + n[q] * (yB + ninB[1] * cup * 0.4) + tan[q] * latB);
+          const aw2 = Math.abs(wv);
+          let col = aw2 < 0.4 ? mixc(pinkD, pinkL, aw2 / 0.4) : mixc(pinkL, white, (aw2 - 0.4) / 0.6);
+          if (s > 0.8) col = mixc(col, white, (s - 0.8) * 3);
+          if (s < 0.16) col = mixc(throat, col, s / 0.16);
+          if (aw2 < 0.07 && s > 0.15) col = mixc(col, white, 0.5);
+          let kind = 5;
+          if (s > 0.16 && s < 0.62 && aw2 < 0.75 && r() < LC.spots) { col = spot; kind = 6; }
+          const lit = 0.78 + 0.32 * Math.max(0, rad[0] * LIGHT[0] + rad[1] * LIGHT[1] + rad[2] * LIGHT[2] + 0.2);
+          if (aw2 > 0.9 && kind === 5) { col = mixc(col, white, 0.7); kind = 10; }
+          add(Bp, O, shade(col, lit * (kind === 10 ? 1.15 : 0.95)), g, a0 + r() * 0.8, (outer ? 0.0 : 0.12) + s * 0.25, kind);
+        }
+      }
+      // ercikler ve dişicik
+      const fil = hex('#cfe0a5'), anth = hex('#b4561e'), pist = hex('#a9c97a');
+      for (let k = 0; k < 7; k++) {
+        const pistil = k === 6;
+        const al = rot + k * 1.0472 + 0.5, ca = Math.cos(al), sa = Math.sin(al);
+        const rad = [u[0] * ca + w[0] * sa, u[1] * ca + w[1] * sa, u[2] * ca + w[2] * sa];
+        const tilt = pistil ? 0.05 : 0.42, len = size * (pistil ? 0.85 : 0.78);
+        for (let m = 0; m < 34; m++) {
+          const s = m / 33;
+          const O = [0, 1, 2].map((q) => pos[q] + n[q] * Math.cos(tilt) * len * s + rad[q] * Math.sin(tilt) * len * s * (1 + 0.3 * s));
+          const Bp = [0, 1, 2].map((q) => pos[q] + n[q] * len * 0.3 * s);
+          add(Bp, O, shade(pistil ? pist : fil, 0.9), g, a0 + 0.6, 0.35 + s * 0.2, 7);
+        }
+        for (let m = 0; m < (pistil ? 14 : 22); m++) {
+          const jx = (r() - 0.5) * 0.045, jy = (r() - 0.5) * 0.02;
+          const O = [0, 1, 2].map((q) => pos[q] + n[q] * (Math.cos(tilt) * len + jy) + rad[q] * (Math.sin(tilt) * len * 1.3) + (q === 0 ? jx : q === 2 ? jx * 0.5 : 0));
+          const Bp = [0, 1, 2].map((q) => pos[q] + n[q] * len * 0.3);
+          add(Bp, O, shade(pistil ? hex('#6f8f4a') : anth, 0.85 + r() * 0.25), g, a0 + 0.6, 0.55, 8);
+        }
+      }
+    }
+
+    /* --- Yeşillik: kubbenin kenarından taşan yapraklar --- */
+    const leafA = hex('#264d2c'), leafB = hex('#4f8a52');
+    for (let k = 0; k < 16; k++) {
+      const th = (k / 16) * Math.PI * 2 + (r() - 0.5) * 0.2;
+      const base = [Math.cos(th) * 0.78, 0.34 + r() * 0.2, Math.sin(th) * 0.7];
+      const dir = norm([Math.cos(th) * 1.0, 0.45 + r() * 0.35, Math.sin(th) * 0.9]);
+      const side = norm(cross(dir, [0, 1, 0]));
+      const L = 0.38 + r() * 0.2, W = 0.09 + r() * 0.04;
+      for (let m = 0; m < 360; m++) {
+        const s = r(), wv = r() * 2 - 1;
+        const hw = W * Math.sin(Math.PI * s) ** 0.8;
+        const bend = -0.18 * s * s;
+        const p = [base[0] + dir[0] * L * s + side[0] * wv * hw, base[1] + dir[1] * L * s + side[1] * wv * hw + bend, base[2] + dir[2] * L * s + side[2] * wv * hw - 0.04 * wv * wv];
+        let col = mixc(leafA, leafB, 0.3 + 0.7 * (1 - Math.abs(wv)) * s);
+        if (Math.abs(wv) < 0.08) col = mixc(col, hex('#9cc28e'), 0.6);
+        add(p, p, col, -1, 2.6 + s * 0.8 + r() * 0.4, 0, 0);
+      }
+    }
+    /* --- Cipso: küçük beyaz çiçek kümeleri --- */
+    for (let k = 0; k < 12; k++) {
+      const th = (k + 0.5) / 12 * Math.PI * 2, rad = 1.05 + r() * 0.12;
+      const c = [Math.cos(th) * rad, 0.5 + r() * 0.55, Math.sin(th) * rad * 0.9];
+      for (let m = 0; m < 30; m++) {
+        const a = r() * 6.283, q = Math.sqrt(r()) * 0.1;
+        const p = [c[0] + Math.cos(a) * q, c[1] + Math.sin(a) * q * 0.8, c[2] + (r() - 0.5) * 0.06];
+        add(p, p, shade(hex('#fff7f2'), 0.75 + r() * 0.3), -1, 4.2 + r() * 1.2, 0, 9);
+      }
+    }
+
+    const n = P.G.length;
+    return {
+      n,
+      S: Float32Array.from(P.S), B: Float32Array.from(P.B), O: Float32Array.from(P.O),
+      C: Uint8Array.from(P.C), G: Int16Array.from(P.G), A: Float32Array.from(P.A), D: Float32Array.from(P.D), K: Uint8Array.from(P.K),
+      heads, fit: kind === 'lily' ? 0.9 : 1,
+    };
+  }
+
+  /* --- Kelebek: kanat çırpan küçük bir mavi kelebek --- */
+  function butterfly(seed = 3) {
+    const r = rng(seed);
+    const pts = [];
+    const blue = hex('#2f72e0'), sky = hex('#9fd6ff'), ink = hex('#10204a');
+    for (let m = 0; m < 900; m++) {
+      const upper = r() < 0.6;
+      const a = r() * Math.PI * 2, q = Math.sqrt(r());
+      let x, y;
+      if (upper) { x = 0.02 + (0.17 + 0.05 * Math.cos(a)) * q * (1 + Math.cos(a)) * 0.6; y = 0.02 + 0.13 * Math.sin(a) * q + 0.06 * q; }
+      else { x = 0.02 + 0.1 * q * (1 + Math.cos(a)) * 0.55; y = -0.03 - 0.07 * q * (1 + Math.sin(a) * 0.6); }
+      let col = mixc(blue, sky, q * 0.9);
+      if (q > 0.88) col = ink;
+      if (q > 0.55 && q < 0.6) col = mixc(col, ink, 0.6);
+      pts.push(x, y, 0, ...col);
+    }
+    for (let m = 0; m < 40; m++) pts.push(0, -0.06 + m * 0.0035, 0, ...ink);
+    return Float32Array.from(pts);
+  }
+
+  return { build, butterfly, ez, cl, mix };
+})();
+
+
+/* ---------- IZGARAYA YANSITMA ----------
+   Noktaları kamera ile döndürür, perspektifle karakter hücrelerine düşürür, en öndeki noktayı tutar. */
+const Sahne = (() => {
+  const { ez, cl, mix } = Buket;
+  // Zaman çizelgesi (saniye)
+  const T = { macroIn: 10.6, macroHold: 12.8, macroOut: 15.2, done: 15.8 };
+  const RAMP = {
+    0: '.:-=+*#', 1: '.-=+*#', 2: '.:-=', 3: '-~=*', 4: '%@', 5: ':-+*#%', 6: '*o', 7: '|!', 8: '&%', 9: '*o', 10: '#@',
+  };
+  const FLY = '.*+\'`';
+
+  function create(scene, bpts, opt = { macro: true }) {
+    const n = scene.n;
+    // en yukarıdaki sol zambak: makro çekim hedefi
+    // öndeki zambak: makro çekim hedefi
+    const target = scene.heads.find((h) => h.lily && h.front && h.el < 60) || scene.heads[0];
+    const land = [target.pos[0] - 0.55, target.pos[1] + 0.25, target.pos[2] + 0.15];
+    const bloomOf = new Float32Array(scene.heads.length);
+    scene.heads.forEach((h, i) => (bloomOf[i] = h.bloom));
+
+    let zb = new Float32Array(0), ci = new Int32Array(0), ch = new Uint8Array(0), cols = 0, rows = 0;
+
+    function butterflyAt(t) {
+      // Kelebek: parçacıklarla soldan gelir, buketin çevresinde dolaşır, zambağa konar
+      const K = [
+        [0, -3.2, -0.2, 0.6], [2.5, -1.7, 0.9, 0.7], [5, -0.9, 1.9, 0.5], [7, 0.6, 2.0, 0.4], [8.8, -0.2, 1.75, 0.7], [10.2, land[0], land[1], land[2]],
+      ];
+      if (t >= K[K.length - 1][0]) return { p: land, settled: true };
+      let k = 0;
+      while (k < K.length - 2 && t > K[k + 1][0]) k++;
+      const a = K[k], b = K[k + 1], q = ez((t - a[0]) / (b[0] - a[0]));
+      return { p: [mix(a[1], b[1], q), mix(a[2], b[2], q) + 0.08 * Math.sin(t * 3.1), mix(a[3], b[3], q)], settled: false };
+    }
+
+    function camera(t, W, H, user) {
+      const base = Math.min(W / 2.75, H / 3.45) * (scene.fit || 1);
+      let zoom = 1, cx = 0, cy = 0.3;
+      const m = !opt.macro || t < T.macroIn ? 0 : t < T.macroHold ? ez((t - T.macroIn) / 2.0) : 1 - ez((t - T.macroHold) / (T.macroOut - T.macroHold));
+      zoom = mix(1, 2.35, m);
+      cx = mix(0, target.pos[0] + 0.05, m);
+      cy = mix(0.3, target.pos[1] - 0.05, m);
+      const rotY = (1 - m) * 0.18 * Math.sin(t * 0.21) + user.yaw;
+      return { scale: base * zoom, cx, cy, rotY, rotX: -0.08 + user.pitch + 0.03 * Math.sin(t * 0.17) };
+    }
+
+    /**
+     * Bir kare: hücre başına karakter ve renk.
+     * W, H: çizim alanı (px). cw, chh: hücre boyu (px). t: saniye.
+     */
+    function frame(t, W, H, cw, chh, user = { yaw: 0, pitch: 0, dx: 0 }) {
+      const nc = Math.ceil(W / cw), nr = Math.ceil(H / chh);
+      if (nc !== cols || nr !== rows) {
+        cols = nc; rows = nr;
+        zb = new Float32Array(cols * rows); ci = new Int32Array(cols * rows); ch = new Uint8Array(cols * rows);
+      }
+      zb.fill(-1e9); ci.fill(-1);
+      const cam = camera(t, W, H, user);
+      const cy = Math.cos(cam.rotY), sy = Math.sin(cam.rotY), cx = Math.cos(cam.rotX), sx = Math.sin(cam.rotX);
+      const f = 7.5, S = cam.scale, ox = W / 2 + (user.dx || 0), oy = H / 2;
+      const { S: Sp, B, O, G, A, D, K } = scene;
+      const glyph = [];
+      const col = [];
+      const flight = 1.5;
+      for (let i = 0; i < n; i++) {
+        const a0 = A[i];
+        let a = (t - a0) / flight;
+        if (a < 0) continue; // henüz yola çıkmadı
+        a = a > 1 ? 1 : ez(a);
+        const i3 = i * 3;
+        let x, y, z;
+        const g = G[i];
+        if (g >= 0) {
+          const o = ez((t - bloomOf[g] - D[i] * 1.6) / 2.4);
+          x = B[i3] + (O[i3] - B[i3]) * o; y = B[i3 + 1] + (O[i3 + 1] - B[i3 + 1]) * o; z = B[i3 + 2] + (O[i3 + 2] - B[i3 + 2]) * o;
+        } else { x = O[i3]; y = O[i3 + 1]; z = O[i3 + 2]; }
+        let flying = false;
+        if (a < 1) {
+          flying = true;
+          const q = 1 - a;
+          x = x + (Sp[i3] - x) * q; y = y + (Sp[i3 + 1] - y) * q + Math.sin(t * 2.2 + i) * 0.25 * q; z = z + (Sp[i3 + 2] - z) * q;
+        }
+        // kamera
+        let X = x * cy + z * sy, Z = -x * sy + z * cy, Y = y;
+        const Y2 = Y * cx - Z * sx; Z = Y * sx + Z * cx; Y = Y2;
+        const p = f / (f - Z);
+        const px = ox + (X - cam.cx) * S * p, py = oy - (Y - cam.cy) * S * p;
+        const c = (px / cw) | 0, rr = (py / chh) | 0;
+        if (px < 0 || py < 0 || c >= cols || rr >= rows) continue;
+        const idx = rr * cols + c;
+        if (Z > zb[idx]) {
+          zb[idx] = Z; ci[idx] = i;
+          ch[idx] = flying ? 255 : K[i] === 1 && Math.sin(D[i]) * cy - Math.cos(D[i]) * sy < -0.05 ? 2 : K[i];
+        }
+      }
+      // kelebek
+      const bf = butterflyAt(t);
+      const flap = bf.settled ? 0.5 + 0.45 * Math.sin(t * 2.2) : 0.9 * Math.sin(t * 13);
+      const bscale = 0.95;
+      const bnum = bpts.length / 5;
+      const extra = [];
+      for (let k = 0; k < bnum; k++) {
+        const lx = bpts[k * 5] * bscale, ly = bpts[k * 5 + 1] * bscale;
+        for (const s of [-1, 1]) {
+          const wx = s * lx * Math.cos(flap), wz = Math.abs(lx) * Math.sin(flap) * 0.9;
+          const x = bf.p[0] + wx * 0.9 + ly * 0.25, y = bf.p[1] + ly, z = bf.p[2] + wz;
+          let X = x * cy + z * sy, Z = -x * sy + z * cy, Y = y;
+          const Y2 = Y * cx - Z * sx; Z = Y * sx + Z * cx; Y = Y2;
+          const p = f / (f - Z);
+          const px = ox + (X - cam.cx) * S * p, py = oy - (Y - cam.cy) * S * p;
+          const c = (px / cw) | 0, rr = (py / chh) | 0;
+          if (px < 0 || py < 0 || c >= cols || rr >= rows) continue;
+          const idx = rr * cols + c;
+          if (Z + 0.05 > zb[idx]) { zb[idx] = Z + 0.05; ci[idx] = -2 - k; ch[idx] = 250; }
+        }
+      }
+      // hücreleri karakter + renge çevir
+      for (let idx = 0; idx < cols * rows; idx++) {
+        const i = ci[idx];
+        if (i === -1) continue;
+        let rC, gC, bC, chr;
+        if (i <= -2) {
+          const k = -2 - i;
+          rC = bpts[k * 5 + 2]; gC = bpts[k * 5 + 3]; bC = bpts[k * 5 + 4];
+          chr = rC + gC + bC > 420 ? '*' : '#';
+        } else {
+          rC = scene.C[i * 3]; gC = scene.C[i * 3 + 1]; bC = scene.C[i * 3 + 2];
+          const depth = cl(0.86 + zb[idx] * 0.16);
+          rC *= depth; gC *= depth; bC *= depth;
+          const kind = ch[idx];
+          if (kind === 2) { rC *= 0.55; gC *= 0.42; bC *= 0.48; }
+          if (kind === 255) {
+            chr = FLY[(i + ((t * 6) | 0)) % FLY.length];
+            rC = mix(rC, 255, 0.35); gC = mix(gC, 240, 0.35); bC = mix(bC, 245, 0.35);
+          } else {
+            const ramp = RAMP[kind] || RAMP[0];
+            const l = (0.3 * rC + 0.59 * gC + 0.11 * bC) / 255;
+            chr = ramp[Math.min(ramp.length - 1, (l * ramp.length * 1.08) | 0)];
+          }
+        }
+        glyph.push(idx % cols, (idx / cols) | 0, chr);
+        col.push(rC | 0, gC | 0, bC | 0);
+      }
+      return { cols, rows, glyph, col };
+    }
+    return { frame, T, target };
+  }
+  return { create };
+})();
+
+
+/* ---------- İÇERİK ---------- */
+const TITLE = 'İyi ki yollarımız kesişmiş, Betül Hocam.';
+const SIGN = 'Emir';
+const LETTERS = [
+  {
+    title: 'Teşekkür ederim',
+    hi: 'Sevgili Betül Hocam,',
+    body: [
+      'Bazı insanlar hayatımıza yalnızca bir şeyler öğretmek için değil, bize kendimizi değerli ve güvende hissettirmek için de giriyor.',
+      'Siz benim için yalnızca ehliyet hocam olmadınız. Desteğinizle, güzel kalbinizle ve samimiyetinizle hayatımda çok özel bir yer edindiniz.',
+      'Bana gösterdiğiniz ilgi, verdiğiniz destek ve her zaman yanımda oluşunuz için çok teşekkür ederim.',
+      'İyi ki yollarımız kesişmiş. İyi ki sizi tanımışım.',
+    ],
+    bye: 'Sevgi ve saygılarımla…',
+  },
+  {
+    title: 'Bir abla, bir anne gibi',
+    hi: 'Sevgili Hocam,',
+    body: [
+      'Bana bir abla gibi yakın, bir anne gibi şefkatli davrandınız.',
+      'Bunu hiç unutmayacağım. Güzel kalbiniz için teşekkür ederim.',
+    ],
+    bye: 'Minnetle,',
+  },
+  {
+    title: 'Bana öğrettikleriniz',
+    hi: 'Betül Hocam,',
+    body: [
+      'Bana yalnızca araba kullanmayı değil, sabırlı olmayı ve kendime güvenmeyi de öğrettiniz.',
+      'Öğrettikleriniz hep benimle kalacak.',
+    ],
+    bye: 'Saygıyla,',
+  },
+  {
+    title: 'Direksiyon başında',
+    hi: 'Hocam,',
+    body: [
+      'Her derste sabırla ve güler yüzle yanımda oldunuz.',
+      'Artık yola her çıktığımda sizi güzel bir anıyla hatırlayacağım.',
+    ],
+    bye: 'Sevgi ve saygıyla,',
+  },
+  {
+    title: 'Size bir dilek',
+    hi: 'Sevgili Betül Hocam,',
+    body: [
+      'Bu çiçekler hiç solmasın, gülümsemeniz de hiç eksilmesin.',
+      'İyi ki varsınız.',
+    ],
+    bye: 'Her zaman saygıyla,',
+  },
+];
+
+/* Buket çizilirken altta akan kod (görüntünün bir parçası) */
+const CODE = `// buket.js — Betül Hocam için
+const HOCAM = "Betül";
+const DOME = vec3(0.0, 0.38, 0.02);
+const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+
+function wrapPaper(points, spacing) {
+  for (let t = 0; t <= 1; t += spacing) {
+    const r = 0.07 + 0.84 * t ** 1.25;
+    const fold = tri(theta * 7) * 0.07 * t;
+    const top = 0.28 + 0.36 * (1 - max(0, sin(theta)));
+    points.add(cone(r * (1 + fold), lerp(APEX, top, t)), PAPER_PINK);
+  }
+}
+
+function ribbon(points, y) {
+  ring(points, y, 0.04, SATIN);
+  loop(points, -1, y, SATIN);
+  loop(points, +1, y, SATIN);
+}
+
+function buildRose(points, origin, axis, size) {
+  const frame = flowerFrame(axis);
+  const petals = 17;
+  for (let k = 0; k < petals; k++) {
+    const q = k / (petals - 1);
+    const reach = size * (0.16 + 0.84 * q ** 0.85);
+    const span = 0.5 + 0.95 * q;
+    const angle = k * GOLDEN;
+    for (const s of sample(110 + 330 * q)) {
+      const lift = reach * (0.32 + 0.68 * s) + 0.6 * q * size * s * s;
+      const curl = -0.35 * q * size * s ** 3;
+      points.add(frame.at(angle, lift, curl), roseTone(s, q));
+    }
+  }
+}
+
+function buildLily(points, origin, axis, size) {
+  for (let k = 0; k < 6; k++) {
+    const outer = k % 2 === 0;
+    const bend = (s) => 0.55 + 1.05 * s + 0.8 * s ** 3;
+    const petal = curve(bend, size * (outer ? 1.0 : 0.94));
+    for (const [s, w] of grid(760)) {
+      const half = petalWidth(s) * w;
+      const tone = w < 0.4 ? DEEP_PINK : mix(PINK, WHITE, w);
+      points.add(petal.at(s, half), spots(s, w) ? FRECKLE : tone);
+    }
+    stamen(points, k, ANTHER);
+  }
+  pistil(points, origin, axis);
+}
+
+function bouquet() {
+  const points = new PointCloud();
+  wrapPaper(points, 1 / 24000);
+  ribbon(points, -1.1);
+  for (const [i, dir] of fibonacciCap(21, 1.5)) {
+    const pos = DOME.add(dir.scale(0.98));
+    if (LILIES.has(i)) buildLily(points, pos, dir, 0.62);
+    else buildRose(points, pos, dir, 0.29);
+  }
+  greenery(points, 15);
+  gypsophila(points, 9);
+  return points;
+}
+
+function bloom(flower, t) {
+  const o = smoothstep(flower.start, flower.start + 2.4, t);
+  return flower.bud.lerp(flower.open, o);
+}
+
+function render(points, camera, grid) {
+  for (const p of points) {
+    const cell = grid.project(camera.view(p));
+    if (cell && p.z > cell.depth) cell.set(p.glyph(), p.color);
+  }
+  return grid.draw(" .:-=+*#%@");
+}
+
+const flowers = bouquet();
+for (const frame of time()) {
+  render(flowers, cinematic(frame), screen);
+}
+// İyi ki yollarımız kesişmiş, ${'Betül Hocam'}.
+`.split('\n');
+
+/* ---------- UYGULAMA ---------- */
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* --- Üç buket: yana kaydırınca sıradaki gelir --- */
+  const BQ = [
+    { kind: 'rose', name: 'Beyaz gül buketi' },
+    { kind: 'lily', name: 'Beyaz zambak buketi' },
+    { kind: 'mix', name: 'Karma buket' },
+  ];
+  const views = [];
+  const getView = (i) => views[i] || (views[i] = Sahne.create(Buket.build(7, BQ[i].kind), Buket.butterfly(3 + i), { macro: i === 0 }));
+  let bi = 0, view = getView(0), vs = 0, voff = 0; // vs: buketin başladığı an, voff: yerel zaman kayması
+  const END = view.T.done;
+  const ENTER = 4.4; // sonradan gelen buket, toplanıp açılmaya buradan başlar
+  let tr = null; // geçiş: { to, dir, start, swapped }
+
+  const cv = $('#cv'), ctx = cv.getContext('2d', { alpha: false });
+  let W = 0, H = 0, fs = 8, cw = 5, chh = 8, dpr = 1;
+  let t0 = performance.now() - (reduce ? END * 1000 : 0);
+  let last = 0, raf = 0, finished = false;
+
+  function size() {
+    const r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    W = r.width; H = r.height;
+    dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = (W * dpr) | 0; cv.height = (H * dpr) | 0;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Telefonda yaklaşık 90, geniş ekranda en fazla 150 sütun
+    const colsTarget = Math.max(108, Math.min(170, W / 4.4));
+    cw = W / colsTarget; fs = cw / 0.6; chh = fs * 1.0;
+    ctx.font = `700 ${fs.toFixed(2)}px Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  }
+  new ResizeObserver(() => { size(); draw(now()); }).observe(cv);
+  const now = () => (performance.now() - t0) / 1000;
+
+  /* --- 360 derece çevirme: parmakla ya da fareyle sürükle --- */
+  const user = { yaw: 0, pitch: 0, dx: 0 };
+  let vel = 0, dragging = false, lastX = 0, lastY = 0, lastMove = 0, prevT = 0, touched = false;
+  let g0 = null; // hareketin başı: hızlı yana kaydırma mı, yavaş çevirme mi
+  cv.addEventListener('pointerdown', (e) => {
+    dragging = true; touched = true; lastX = e.clientX; lastY = e.clientY; vel = 0;
+    g0 = { x: e.clientX, y: e.clientY, at: performance.now(), yaw: user.yaw, pitch: user.pitch };
+    cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
+    document.body.classList.add('turned');
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    const k = 5.2 / Math.max(260, W);
+    user.yaw += dx * k; vel = dx * k * 30;
+    user.pitch = Math.max(-0.35, Math.min(0.3, user.pitch + dy * k * 0.5));
+    lastMove = performance.now();
+  });
+  const up = (e) => {
+    dragging = false;
+    if (performance.now() - lastMove > 90) vel = 0;
+    if (!g0 || !e || e.type !== 'pointerup') { g0 = null; return; }
+    const dx = e.clientX - g0.x, dy = e.clientY - g0.y, dt = performance.now() - g0.at;
+    // Kısa ve hızlı bir yana kaydırma: buket değişir, çevirme geri alınır
+    if (finished && dt < 380 && Math.abs(dx) > Math.max(46, W * 0.09) && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      user.yaw = g0.yaw; user.pitch = g0.pitch; vel = 0;
+      go(dx < 0 ? 1 : -1);
+    }
+    g0 = null;
+  };
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+
+  const navEl = $('#nav'), nameEl = $('#bname');
+  function paintNav() {
+    if (!navEl) return;
+    nameEl.textContent = BQ[tr ? tr.to : bi].name;
+    navEl.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k === (tr ? tr.to : bi)));
+  }
+  function go(dir, to) {
+    if (tr) return;
+    const n = BQ.length;
+    const target = to == null ? (bi + dir + n) % n : to;
+    if (target === bi) return;
+    if (dir == null || to != null) dir = target > bi ? 1 : -1;
+    tr = { to: target, dir, start: now(), swapped: false };
+    paintNav();
+  }
+  function step(t) {
+    if (!tr) return;
+    const OUT = 0.42, IN = 0.6, p = t - tr.start;
+    const ease = (x) => x * x * (3 - 2 * x);
+    if (p < OUT) { user.dx = -tr.dir * W * 0.85 * ease(p / OUT); return; }
+    if (!tr.swapped) {
+      tr.swapped = true; bi = tr.to; view = getView(bi);
+      vs = t; voff = ENTER; user.yaw = 0; user.pitch = 0; vel = 0;
+    }
+    const q = Math.min(1, (p - OUT) / IN);
+    user.dx = tr.dir * W * 0.85 * (1 - ease(q));
+    if (q >= 1) { user.dx = 0; tr = null; paintNav(); }
+  }
+  if (navEl) {
+    $('#pv').addEventListener('click', () => go(-1));
+    $('#nx').addEventListener('click', () => go(1));
+    navEl.querySelectorAll('.dot').forEach((d, k) => d.addEventListener('click', () => go(null, k)));
+    addEventListener('keydown', (e) => {
+      if (!finished || win.classList.contains('on')) return;
+      if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'ArrowRight') go(1);
+    });
+    paintNav();
+  }
+  // Açıldıktan sonra diğer buketleri sessizce hazırla, geçiş takılmasın
+  function warm() {
+    // Safari'de requestIdleCallback yok; ikisini aralıklı hazırla ki tek bir takılma olmasın
+    const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : f());
+    BQ.forEach((_, k) => { if (k) setTimeout(() => idle(() => getView(k)), 1400 + k * 2200); });
+  }
+  function spin(t) {
+    const dt = Math.min(0.1, Math.max(0, t - prevT)); prevT = t;
+    if (dragging) return;
+    // bırakınca süzülerek yavaşlar; bittikten sonra kendi kendine yavaşça döner
+    vel *= Math.pow(0.04, dt);
+    user.yaw += vel * dt;
+    if (t > END + 1.5 && !touched) user.yaw += dt * 0.22;
+    user.pitch *= Math.pow(0.5, dt);
+  }
+
+  // Arka planda hafif yıldızlar
+  const stars = Array.from({ length: 70 }, (_, k) => [Math.sin(k * 91.7) * 0.5 + 0.5, Math.sin(k * 37.3 + 1) * 0.5 + 0.5, k]);
+
+  function draw(t) {
+    if (!W) return;
+    ctx.fillStyle = '#050203';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#5b3a46';
+    for (const [x, y, k] of stars) if (Math.sin(t * 1.3 + k * 4.1) > 0.2) ctx.fillText(k % 3 ? '.' : '*', x * W, y * H);
+    spin(t);
+    step(t);
+    const f = view.frame(t - vs + voff, W, H, cw, chh, user);
+    const g = f.glyph, c = f.col;
+    const buckets = new Map();
+    for (let k = 0, m = g.length / 3; k < m; k++) {
+      const key = ((c[k * 3] >> 3) << 10) | ((c[k * 3 + 1] >> 3) << 5) | (c[k * 3 + 2] >> 3);
+      let a = buckets.get(key);
+      if (!a) { a = []; buckets.set(key, a); }
+      a.push(g[k * 3] * cw, g[k * 3 + 1] * chh, g[k * 3 + 2]);
+    }
+    // Önce her hücreye rengin koyu bir zemini (şekil net okunsun), sonra harfin kendisi
+    const bw = cw + 0.6, bh = chh + 0.6;
+    for (const [key, a] of buckets) {
+      ctx.fillStyle = `rgb(${(((key >> 10) & 31) * 8 + 4) * 0.46 | 0},${(((key >> 5) & 31) * 8 + 4) * 0.46 | 0},${((key & 31) * 8 + 4) * 0.46 | 0})`;
+      for (let q = 0; q < a.length; q += 3) ctx.fillRect(a[q], a[q + 1], bw, bh);
+    }
+    for (const [key, a] of buckets) {
+      ctx.fillStyle = `rgb(${((key >> 10) & 31) * 8 + 4},${((key >> 5) & 31) * 8 + 4},${(key & 31) * 8 + 4})`;
+      for (let q = 0; q < a.length; q += 3) ctx.fillText(a[q + 2], a[q], a[q + 1]);
+    }
+  }
+
+  function loop(n) {
+    raf = requestAnimationFrame(loop);
+    const t = now();
+    const gap = dragging || tr || Math.abs(vel) > 0.01 ? 30 : t > END + 2 ? 40 : 33;
+    if (n - last < gap) return;
+    last = n;
+    draw(t);
+    typing(t);
+    if (!finished && t > END) finish();
+  }
+
+  /* --- Akan kod --- */
+  const codeEl = $('#lines');
+  const CODE_LEN = CODE.reduce((n, l) => n + l.length + 1, 0);
+  const KW = /\b(const|let|function|for|of|return|if|else|new)\b/g;
+  const hl = (s) => {
+    const cm = s.indexOf('//');
+    let code = cm >= 0 ? s.slice(0, cm) : s, rest = cm >= 0 ? s.slice(cm) : '';
+    code = esc(code)
+      .replace(/(&quot;[^&]*&quot;|"[^"]*")/g, '<i class="s">$1</i>')
+      .replace(/\b(\d+(\.\d+)?)\b/g, '<i class="n">$1</i>')
+      .replace(KW, '<i class="k">$1</i>');
+    return code + (rest ? `<i class="c">${esc(rest)}</i>` : '');
+  };
+  let shownLines = -1, shownChars = -1;
+  function typing(t) {
+    if (!codeEl) return;
+    const cps = CODE_LEN / (END - 1.2); // kod, buket bitince biter
+    let budget = Math.max(0, (t - 0.4) * cps);
+    let line = 0;
+    while (line < CODE.length && budget > CODE[line].length + 1) { budget -= CODE[line].length + 1; line++; }
+    if (line >= CODE.length) { line = CODE.length - 1; budget = CODE[line].length; }
+    const chars = Math.floor(budget);
+    if (line === shownLines && chars === shownChars) return;
+    shownLines = line; shownChars = chars;
+    const from = Math.max(0, line - (window.innerWidth > window.innerHeight * 1.1 ? 22 : 7));
+    let html = '';
+    for (let i = from; i <= line; i++) {
+      const txt = i < line ? CODE[i] : CODE[i].slice(0, chars);
+      html += `<div><b>${i + 1}</b>${hl(txt)}${i === line ? '<u></u>' : ''}</div>`;
+    }
+    codeEl.innerHTML = html;
+  }
+
+  /* --- Son: başlık ve mektuplar --- */
+  const READ = 'betul-mektup-v1';
+  let read = [];
+  try { read = JSON.parse(localStorage.getItem(READ) || '[]') || []; } catch (e) { read = []; }
+  function renderList() {
+    $('#list').innerHTML = LETTERS.map((L, k) => `<button class="lt${read.includes(k) ? ' read' : ''}" data-k="${k}"><span class="no">${String(k + 1).padStart(2, '0')}</span><span class="tt">${esc(L.title)}</span><span class="ar" aria-hidden="true">›</span></button>`).join('');
+  }
+  function finish() {
+    finished = true;
+    document.body.classList.add('done');
+    warm();
+    // İlk izleyişte mektuplar kendiliğinden açılır
+    if (!read.length && !auto) { auto = true; setTimeout(() => { if (!win.classList.contains('on')) openLetter(0); }, 2600); }
+  }
+  let auto = false;
+  $('#skip').addEventListener('click', () => { if (now() < END) t0 = performance.now() - END * 1000; });
+  $('#again').addEventListener('click', () => {
+    document.body.classList.remove('done');
+    finished = false; shownLines = -1; user.yaw = 0; user.pitch = 0; user.dx = 0; vel = 0; touched = false; prevT = 0;
+    tr = null; bi = 0; view = getView(0); vs = 0; voff = 0; paintNav();
+    t0 = performance.now();
+  });
+  renderList();
+
+  /* --- Mektup penceresi --- */
+  const win = $('#win'), paper = $('#paper');
+  let cur = 0, typer = 0;
+  function showList() {
+    $('#listv').hidden = false; $('#letv').hidden = true; $('#back').hidden = true;
+    $('#wn').textContent = '';
+    win.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    clearInterval(typer);
+    setTimeout(() => { const b = document.querySelector(`.lt[data-k="${cur}"]`); (b || $('#wx')).focus({ preventScroll: true }); }, 60);
+  }
+  function openLetter(k) {
+    cur = k;
+    $('#listv').hidden = true; $('#letv').hidden = false; $('#back').hidden = false;
+    const L = LETTERS[k];
+    $('#wn').textContent = `Mektup ${k + 1} / ${LETTERS.length}`;
+    paper.innerHTML = `<p class="hi">${esc(L.hi)}</p>${L.body.map((p) => `<p class="ln">${esc(p)}</p>`).join('')}<p class="bye">${esc(L.bye)}</p><p class="sig">${esc(SIGN)}</p>`;
+    win.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    const parts = paper.querySelectorAll('p');
+    clearInterval(typer);
+    if (reduce) parts.forEach((p) => p.classList.add('in'));
+    else {
+      let i = 0;
+      parts.forEach((p) => p.classList.remove('in'));
+      const step = () => { if (i < parts.length) parts[i++].classList.add('in'); else clearInterval(typer); };
+      step();
+      typer = setInterval(step, 900);
+    }
+    paper.scrollTop = 0;
+    $('#prev').disabled = k === 0;
+    $('#next').disabled = k === LETTERS.length - 1;
+    if (!read.includes(k)) { read.push(k); try { localStorage.setItem(READ, JSON.stringify(read)); } catch (e) {} renderList(); }
+    setTimeout(() => $('#wx').focus({ preventScroll: true }), 60);
+  }
+  function closeLetter() {
+    win.classList.remove('on');
+    clearInterval(typer);
+    document.body.style.overflow = '';
+    $('#open').focus({ preventScroll: true });
+  }
+  $('#open').addEventListener('click', showList);
+  $('#back').addEventListener('click', showList);
+  $('#list').addEventListener('click', (e) => { const b = e.target.closest('.lt'); if (b) openLetter(+b.dataset.k); });
+  paper.addEventListener('click', () => { clearInterval(typer); paper.querySelectorAll('p').forEach((p) => p.classList.add('in')); });
+  $('#wx').addEventListener('click', closeLetter);
+  $('#prev').addEventListener('click', () => cur > 0 && openLetter(cur - 1));
+  $('#next').addEventListener('click', () => cur < LETTERS.length - 1 && openLetter(cur + 1));
+  win.addEventListener('click', (e) => { if (e.target === win) closeLetter(); });
+  addEventListener('keydown', (e) => {
+    if (!win.classList.contains('on')) return;
+    if (e.key === 'Escape') closeLetter();
+    if ($('#letv').hidden) return;
+    if (e.key === 'ArrowRight') $('#next').click();
+    if (e.key === 'ArrowLeft') $('#prev').click();
+  });
+
+  size();
+  raf = requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(raf); pausedAt = now(); }
+    else { t0 = performance.now() - pausedAt * 1000; last = 0; raf = requestAnimationFrame(loop); }
+  });
+  var pausedAt = 0;
+}
+
+</script>
+</body>
+</html>
